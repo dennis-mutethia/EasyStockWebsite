@@ -18,7 +18,7 @@
                     <tr>
                         <th scope="col">Plan</th>
                         <th scope="col" class="num">Price</th>
-                        <th scope="col" class="num">Per month</th>
+                   
                         <th scope="col" class="num">You save</th>
                     </tr>
                 </thead>
@@ -33,7 +33,7 @@
                     <tr>
                         <th scope="row">{{ p.name }}</th>
                         <td class="num">{{ '{:,}'.format(p.price) }}</td>
-                        <td class="num">{{ '{:,}'.format(p.per_month) }}</td>
+                        
                         <td class="num">{% if p.save %}{{ '{:,}'.format(p.save) }}{% else %}&ndash;{% endif %}</td>
                     </tr>
                     {% endfor %}
