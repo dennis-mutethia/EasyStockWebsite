@@ -14,17 +14,17 @@ SITE_URL = os.environ.get("SITE_URL", "https://easystock.co.ke").rstrip("/")
 APP_URL = os.environ.get("APP_URL", "https://app.easystock.co.ke").rstrip("/")
 WHATSAPP_NUMBER = "254105565532"          # international format, no + or spaces
 PHONE_DISPLAY = "0105 56 55 32"
-COMPANY = "Matrix Systems"                 # shown in the footer, same as inside the app
+COMPANY = "Mobiclick Systems"                 # shown in the footer, same as inside the app
 LAST_UPDATED = "29 November 2026"          # privacy + terms pages
 
 # Prices in KES. "list_price" is the price if you paid month by month for the same period.
 PLANS = [
-    {"name": "1 month",  "months": 1,  "price": 1000,  "list_price": 1000},
-    {"name": "3 months", "months": 3,  "price": 3000,  "list_price": 3000},
-    {"name": "6 months", "months": 6,  "price": 5000,  "list_price": 6000},
-    {"name": "1 year",   "months": 12, "price": 9000,  "list_price": 12000},
-    {"name": "2 years",  "months": 24, "price": 16000, "list_price": 24000},
-    {"name": "3 years",  "months": 36, "price": 24000, "list_price": 36000},
+    {"name": "1 month",  "months": 1,  "price": 1500,  "list_price": 1000},
+    {"name": "3 months", "months": 3,  "price": 4500,  "list_price": 4000},
+    {"name": "6 months", "months": 6,  "price": 9000,  "list_price": 7000},
+    {"name": "1 year",   "months": 12, "price": 18000,  "list_price": 12000},
+    {"name": "2 years",  "months": 24, "price": 36000, "list_price": 30000},
+    {"name": "3 years",  "months": 36, "price": 54000, "list_price": 27000},
 ]
 for _p in PLANS:
     _p["per_month"] = round(_p["price"] / _p["months"])
