@@ -11,7 +11,7 @@ app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 31536000  # safe: asset() adds a conte
 
 # ---- Edit these in one place ------------------------------------------------
 SITE_URL = os.environ.get("SITE_URL", "https://easystock.co.ke").rstrip("/")
-APP_URL = os.environ.get("APP_URL", "https://app.easystock.co.ke").rstrip("/")
+APP_URL = os.environ.get("APP_URL", "https://m.easystock.co.ke").rstrip("/")
 WHATSAPP_NUMBER = "254105565532"          # international format, no + or spaces
 PHONE_DISPLAY = "0105 56 55 32"
 COMPANY = "Mobiclick Systems"                 # shown in the footer, same as inside the app
