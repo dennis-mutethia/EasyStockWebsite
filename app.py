@@ -19,12 +19,12 @@ LAST_UPDATED = "29 November 2026"          # privacy + terms pages
 
 # Prices in KES. "list_price" is the price if you paid month by month for the same period.
 PLANS = [
-    {"name": "1 month",  "months": 1,  "price": 1500,  "list_price": 1000},
-    {"name": "3 months", "months": 3,  "price": 4500,  "list_price": 4000},
-    {"name": "6 months", "months": 6,  "price": 9000,  "list_price": 7000},
-    {"name": "1 year",   "months": 12, "price": 18000,  "list_price": 12000},
-    {"name": "2 years",  "months": 24, "price": 36000, "list_price": 30000},
-    {"name": "3 years",  "months": 36, "price": 54000, "list_price": 27000},
+    {"name": "1 month",  "months": 1,  "price": 1500,  "list_price": 1500},
+    {"name": "3 months", "months": 3,  "price": 4000,  "list_price": 4500},
+    {"name": "6 months", "months": 6,  "price": 7000,  "list_price": 9000},
+    {"name": "1 year",   "months": 12, "price": 12000,  "list_price": 18000},
+    {"name": "2 years",  "months": 24, "price": 30000, "list_price": 36000},
+    {"name": "3 years",  "months": 36, "price": 27000, "list_price": 54000},
 ]
 for _p in PLANS:
     _p["per_month"] = round(_p["price"] / _p["months"])
