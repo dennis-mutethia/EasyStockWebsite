@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}EasyStock features: stock take, debts, cashbox, reports{% endblock %}
+{% block description %}Everything EasyStock does for a small shop: daily stock take, expenses, customer debts, loyalty points, cashbox short and excess, dashboard, reports and user roles.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div class="wrap narrow">
+        <h1>Everything EasyStock does</h1>
+        <p class="lead-dark">Built around one daily routine: count the stock, record what happened, check the till.</p>
+    </div>
+</section>
+
+<section class="section-tight">
+    <div class="wrap narrow doc-list">
+
+        <article>
+            <h2>Stock take</h2>
+            <p>The page your cashier uses most. Each product has an opening stock box and an additions box, and the total is shown beside them. Filter by category and pick the date.</p>
+            <ul>
+                <li>Opening stock and additions for every product</li>
+                <li>Yesterday's figures beside today's, so mistakes stand out</li>
+                <li>Sales worked out from your stock counts, so you never record items one by one</li>
+            </ul>
+        </article>
+
+        <article>
+            <h2>Inventory</h2>
+            <p>Set up your products once, then keep prices right.</p>
+            <ul>
+                <li>Product categories</li>
+                <li>Price list with buying and selling price for each product</li>
+                <li>Stock adjustment for corrections</li>
+            </ul>
+        </article>
+
+        <article>
+            <h2>Customer debts</h2>
+            <p>Sell on credit without losing track of who owes what.</p>
+            <ul>
+                <li>A customer list with name and phone number</li>
+                <li>A bill for each credit sale, with part payments in cash or M-Pesa</li>
+                <li>Balances per bill and per customer, and a way to pay several bills at once</li>
+                <li>Filter by paid or unpaid bills, or by customer</li>
+            </ul>
+        </article>
+
+        <article>
+            <h2>Loyalty points</h2>
+            <p>Reward regular customers. Give them a card, add points and record redemptions. Points redeemed are counted in the cashbox, so the till still balances.</p>
+        </article>
+
+        <article>
+            <h2>Expenses</h2>
+            <p>Record rent, transport, wages and anything else the shop spends. Expenses flow into the dashboard, the cashbox and the profit and loss report.</p>
+        </article>
+
+        <article>
+            <h2>Cashbox: shorts and excess</h2>
+            <p>At the end of the day EasyStock works out what the till should hold: sales, plus debts paid, minus new debts, expenses and points redeemed. Your cashier enters the cash and M-Pesa received, and EasyStock shows the difference.</p>
+            <ul>
+                <li>Short or excess for the day, clearly marked</li>
+                <li>A monthly trend, so you can spot a pattern</li>
+                <li>Helpful when a shop has tips, or when you want to catch shortages early</li>
+            </ul>
+        </article>
+
+        <article>
+            <h2>Dashboard</h2>
+            <p>Pick any date and see total sales, expenses, net profit, stock value, purchases and unpaid debts. Charts show sales per product, paid against unpaid debts, and the weekly trend of stock, purchases, sales and expenses.</p>
+        </article>
+
+        <article>
+            <h2>Reports</h2>
+            <ul>
+                <li>Sales report</li>
+                <li>Purchases report</li>
+                <li>Stock report</li>
+                <li>Expenses report</li>
+                <li>Customer debts report</li>
+                <li>Profit and loss report</li>
+                <li>Statement of account, with money in and money out. Export it as a PDF to send to your bank.</li>
+            </ul>
+        </article>
+
+        <article>
+            <h2>Users, roles and shops</h2>
+            <p>Add your staff and give each person only what they need. Admins, supervisors and directors can switch between shops, so one owner can run several.</p>
+        </article>
+
+        <article>
+            <h2>On Android and in any browser</h2>
+            <p>Install the Android app, or log in from any phone, tablet or computer browser. There is nothing to set up at the counter. EasyStock needs an internet connection while you use it.</p>
+        </article>
+
+    </div>
+</section>
+
+<section class="cta">
+    <div class="wrap cta-inner">
+        <h2>Try it in your shop for {{ TRIAL_DAYS }} days</h2>
+        <div class="actions">
+            <a class="btn btn-gold" href="{{ APP_URL }}" rel="noopener">Start free trial</a>
+            <a class="btn btn-ghost" href="{{ url_for('pricing') }}">See pricing</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Page not found | EasyStock{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div class="wrap narrow">
+        <h1>We could not find that page</h1>
+        <p class="lead-dark">The link may be old or mistyped.</p>
+        <div class="actions actions-left">
+            <a class="btn btn-teal" href="{{ url_for('home') }}">Go to the home page</a>
+            <a class="btn btn-outline" href="{{ url_for('pricing') }}">See pricing</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

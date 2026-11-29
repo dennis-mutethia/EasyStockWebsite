@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-KE">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{% block title %}EasyStock: simple stock and cashbox app for small shops in Kenya{% endblock %}</title>
+    <meta name="description" content="{% block description %}EasyStock helps small shops track stock, expenses, customer debts and the daily cashbox from a phone. No POS computer, no thermal printer, no training.{% endblock %}">
+    <link rel="canonical" href="{{ SITE_URL }}{{ request.path }}">
+    <meta name="theme-color" content="#0a4f4d">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="EasyStock">
+    <meta property="og:title" content="{{ self.title() }}">
+    <meta property="og:description" content="{{ self.description() }}">
+    <meta property="og:url" content="{{ SITE_URL }}{{ request.path }}">
+    <meta property="og:image" content="{{ SITE_URL }}{{ asset('img/og-image.png') }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="32x32">
+    <link rel="icon" type="image/png" href="{{ asset('img/favicon-48.png') }}" sizes="48x48">
+    <link rel="apple-touch-icon" href="{{ asset('img/apple-touch-icon.png') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+    <noscript><style>.nav { display: flex !important; }</style></noscript>
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap bar">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="EasyStock home">
+                <img src="{{ asset('img/logo-96.png') }}" width="38" height="38" alt="">
+                <span>EasyStock</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="nav" id="site-nav" aria-label="Main">
+                <a href="{{ url_for('features') }}"{% if request.path == '/features' %} aria-current="page"{% endif %}>Features</a>
+                <a href="{{ url_for('pricing') }}"{% if request.path == '/pricing' %} aria-current="page"{% endif %}>Pricing</a>
+                <a href="{{ whatsapp_link() }}" rel="noopener">WhatsApp us</a>
+                <a class="nav-login" href="{{ APP_URL }}" rel="noopener">Log in</a>
+                <a class="btn btn-gold btn-small" href="{{ APP_URL }}" rel="noopener">Start free trial</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div>
+                <a class="brand brand-light" href="{{ url_for('home') }}">
+                    <img src="{{ asset('img/logo-96.png') }}" width="38" height="38" alt="">
+                    <span>EasyStock</span>
+                </a>
+                <p class="footer-blurb">Stock, expenses, customer debts and cashbox for small shops. Runs on Android and in any browser.</p>
+            </div>
+            <div>
+                <h2 class="footer-h">Product</h2>
+                <ul>
+                    <li><a href="{{ url_for('features') }}">Features</a></li>
+                    <li><a href="{{ url_for('pricing') }}">Pricing</a></li>
+                    <li><a href="{{ APP_URL }}" rel="noopener">Log in</a></li>
+                    <li><a href="{{ APP_URL }}/download/android" rel="noopener">Download Android app</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="footer-h">Talk to us</h2>
+                <ul>
+                    <li><a href="{{ whatsapp_link() }}" rel="noopener">WhatsApp {{ PHONE_DISPLAY }}</a></li>
+                    <li><a href="tel:+{{ WHATSAPP_NUMBER }}">Call {{ PHONE_DISPLAY }}</a></li>
+                    <li><a href="{{ url_for('privacy') }}">Privacy policy</a></li>
+                    <li><a href="{{ url_for('terms') }}">Terms of use</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="wrap footer-base">
+            <span>&copy; {{ year }} {{ COMPANY }}. EasyStock is made in Kenya.</span>
+        </div>
+    </footer>
+
+    <script src="{{ asset('js/site.js') }}" defer></script>
+</body>
+</html>

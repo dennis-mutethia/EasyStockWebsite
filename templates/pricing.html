@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}EasyStock pricing: free for {{ TRIAL_DAYS }} days, then from KES {{ '{:,}'.format(PLANS[0].price) }} a month{% endblock %}
+{% block description %}Try EasyStock free for {{ TRIAL_DAYS }} days. Plans start at KES {{ '{:,}'.format(PLANS[0].price) }} a month and every plan includes every feature. Pay for longer and pay less per month.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div class="wrap narrow">
+        <h1>Simple pricing</h1>
+        <p class="lead-dark">Try EasyStock free for {{ TRIAL_DAYS }} days. Then choose how long you want to pay for. Every plan includes every feature, and longer plans cost less per month.</p>
+    </div>
+</section>
+
+<section class="section-tight">
+    <div class="wrap narrow">
+        <div class="table-scroll">
+            <table class="price-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Plan</th>
+                        <th scope="col" class="num">Price</th>
+                        <th scope="col" class="num">Per month</th>
+                        <th scope="col" class="num">You save</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="trial">
+                        <th scope="row">{{ TRIAL_DAYS }}-day free trial</th>
+                        <td class="num">0</td>
+                        <td class="num">0</td>
+                        <td class="num"></td>
+                    </tr>
+                    {% for p in PLANS %}
+                    <tr>
+                        <th scope="row">{{ p.name }}</th>
+                        <td class="num">{{ '{:,}'.format(p.price) }}</td>
+                        <td class="num">{{ '{:,}'.format(p.per_month) }}</td>
+                        <td class="num">{% if p.save %}{{ '{:,}'.format(p.save) }}{% else %}&ndash;{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="fine">All prices are in Kenya shillings (KES). Savings compare each plan with paying the 1-month price for the same period.</p>
+
+        <div class="actions actions-left">
+            <a class="btn btn-teal" href="{{ APP_URL }}" rel="noopener">Start free trial</a>
+            <a class="btn btn-outline" href="{{ whatsapp_link('Hi, I would like to choose an EasyStock plan.') }}" rel="noopener">Ask us on WhatsApp</a>
+        </div>
+
+        <h2 class="after">How paying works</h2>
+        <ol class="plain-steps">
+            <li>Create your account and use EasyStock free for {{ TRIAL_DAYS }} days.</li>
+            <li>When you are ready, pick a plan in the app, or message us on WhatsApp on {{ PHONE_DISPLAY }} and we will help.</li>
+            <li>Renew any time. Your plan runs for the length you chose.</li>
+        </ol>
+    </div>
+</section>
+{% endblock %}

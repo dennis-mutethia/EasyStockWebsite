@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "EasyStock",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Android, Web",
+  "description": "Stock, expenses, customer debts and cashbox tracking for small shops in Kenya.",
+  "url": "{{ SITE_URL }}",
+  "offers": {"@type": "Offer", "price": "{{ PLANS[0].price }}", "priceCurrency": "KES"}
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="wrap hero-grid">
+        <div class="hero-copy">
+            <h1>Run your shop from your phone. No POS, no printer, no training.</h1>
+            <p class="lead">EasyStock is a simple stock and cashbox app for small shops. Your cashier enters the opening stock and any new stock. EasyStock works out the sales, keeps track of expenses and customer debts, and tells you at the end of the day if the till is short.</p>
+            <div class="actions">
+                <a class="btn btn-gold" href="{{ APP_URL }}" rel="noopener">Start {{ TRIAL_DAYS }}-day free trial</a>
+                <a class="btn btn-ghost" href="{{ whatsapp_link('Hi, I would like to try EasyStock for my shop.') }}" rel="noopener">Chat on WhatsApp</a>
+            </div>
+            <p class="hero-note">Works on Android and in any web browser.{# EDIT OR REMOVE: client count #} Already running in 20+ shops across Kenya.</p>
+        </div>
+        <figure class="hero-phone">
+            <div class="phone">
+                <img src="{{ asset('img/app-cashbox.webp') }}" width="520" height="1066" alt="The EasyStock cashbox screen. Expected amount 42,450, received 42,000, difference minus 450 marked Short." fetchpriority="high">
+            </div>
+            <figcaption>The day-end cashbox: what the till should hold, what was counted, and the difference.</figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <h2>A POS system asks a lot of a small shop</h2>
+        <div class="compare">
+            <div class="compare-col">
+                <h3>A typical POS</h3>
+                <ul class="cross">
+                    <li>A computer or tablet at the counter</li>
+                    <li>A thermal printer and receipt rolls</li>
+                    <li>Training for every cashier before they can sell</li>
+                    <li>Setup and equipment costs before day one</li>
+                </ul>
+            </div>
+            <div class="compare-col compare-us">
+                <h3>EasyStock</h3>
+                <ul class="tick">
+                    <li>A phone you already have, with the Android app or any browser</li>
+                    <li>Nothing to print</li>
+                    <li>Cashiers only enter opening stock, new stock, expenses and debts</li>
+                    <li>Start the free trial today and learn as you go</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-paper">
+    <div class="wrap">
+        <h2>A cashier's day in EasyStock</h2>
+        <ol class="steps">
+            <li>
+                <h3>Enter the opening stock</h3>
+                <p>In the morning, count what is on the shelf and type it into Stock Take.</p>
+            </li>
+            <li>
+                <h3>Add new stock</h3>
+                <p>When supplies arrive, enter the quantity as additions. EasyStock values them at your buying price.</p>
+            </li>
+            <li>
+                <h3>Record expenses and debts</h3>
+                <p>Log shop expenses. When a customer buys on credit, add a bill. When they pay, record it as cash or M-Pesa.</p>
+            </li>
+            <li>
+                <h3>Count the till</h3>
+                <p>Enter the cash and M-Pesa received. EasyStock compares it with what the till should hold and shows short or excess.</p>
+            </li>
+        </ol>
+        <p class="steps-note">You never record sales item by item. EasyStock works out what sold from your stock counts, so a busy counter does not slow down.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <h2>What you get</h2>
+        <div class="ledger" role="table" aria-label="Features">
+            <div class="ledger-head" role="row"><span role="columnheader">For the cashier</span></div>
+            <div class="ledger-row" role="row">
+                <h3 role="rowheader">Stock take</h3>
+                <p role="cell">Opening stock and additions for every product, in one table built for phone screens.</p>
+            </div>
+            <div class="ledger-row" role="row">
+                <h3 role="rowheader">Expenses</h3>
+                <p role="cell">Record what the shop spends each day so the profit figure is real.</p>
+            </div>
+            <div class="ledger-row" role="row">
+                <h3 role="rowheader">Customer debts</h3>
+                <p role="cell">Keep a bill for each customer, take part payments and see who still owes you.</p>
+            </div>
+            <div class="ledger-row" role="row">
+                <h3 role="rowheader">Cashbox</h3>
+                <p role="cell">Enter cash and M-Pesa received. See the shortage or excess for the day, and the trend for the month.</p>
+            </div>
+
+            <div class="ledger-head" role="row"><span role="columnheader">For the owner</span></div>
+            <div class="ledger-row" role="row">
+                <h3 role="rowheader">Dashboard</h3>
+                <p role="cell">Sales, expenses, net profit, stock value and unpaid debts for any date, with charts.</p>
+            </div>
+            <div class="ledger-row" role="row">
+                <h3 role="rowheader">Reports</h3>
+                <p role="cell">Sales, purchases, stock, expenses, customer debts, profit and loss, and a statement of account you can export as a PDF for the bank.</p>
+            </div>
+            <div class="ledger-row" role="row">
+                <h3 role="rowheader">Inventory</h3>
+                <p role="cell">Products, categories, buying and selling prices, and stock adjustments.</p>
+            </div>
+            <div class="ledger-row" role="row">
+                <h3 role="rowheader">Users and shops</h3>
+                <p role="cell">Give each person a role. Run more than one shop from the same account.</p>
+            </div>
+        </div>
+        <p class="more"><a href="{{ url_for('features') }}">See every feature</a></p>
+    </div>
+</section>
+
+<section class="section section-deep">
+    <div class="wrap">
+        <h2>See it on a phone</h2>
+        <p class="section-lead">These are real screens from the app.</p>
+        <div class="screens">
+            <figure>
+                <div class="phone phone-sm"><img src="{{ asset('img/app-dashboard.webp') }}" width="520" height="1066" loading="lazy" decoding="async" alt="EasyStock dashboard with total sales, expenses, net profit and charts"></div>
+                <figcaption><strong>Dashboard</strong> Sales, expenses and profit at a glance.</figcaption>
+            </figure>
+            <figure>
+                <div class="phone phone-sm"><img src="{{ asset('img/app-stock-take.webp') }}" width="520" height="1066" loading="lazy" decoding="async" alt="EasyStock stock take table with opening stock and additions inputs"></div>
+                <figcaption><strong>Stock take</strong> Opening stock and additions per product.</figcaption>
+            </figure>
+            <figure>
+                <div class="phone phone-sm"><img src="{{ asset('img/app-bills.webp') }}" width="520" height="1066" loading="lazy" decoding="async" alt="EasyStock customer debts table with amounts and pay buttons"></div>
+                <figcaption><strong>Customer debts</strong> Who owes what, and what they have paid.</figcaption>
+            </figure>
+            <figure>
+                <div class="phone phone-sm"><img src="{{ asset('img/app-statement.webp') }}" width="520" height="1066" loading="lazy" decoding="async" alt="EasyStock statement of account with money in and money out"></div>
+                <figcaption><strong>Statement of account</strong> Money in and out. Export it as a PDF.</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap two-col">
+        <div>
+            <h2>Built for small shops of all kinds</h2>
+            <p class="section-lead">If you sell products and want to know your stock, your debts and your till, EasyStock fits.</p>
+            <ul class="chips">
+                {% for t in SHOP_TYPES %}<li>{{ t }}</li>{% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h2>Everyone sees only what they should</h2>
+            <table class="plain">
+                <thead><tr><th scope="col">Role</th><th scope="col">Can use</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Admin</th><td>Everything. Can switch between shops.</td></tr>
+                    <tr><th scope="row">Supervisor</th><td>Stock, inventory, customer bills and expenses. Can switch between shops.</td></tr>
+                    <tr><th scope="row">Sales</th><td>Stock, inventory, customer bills and expenses for one shop.</td></tr>
+                    <tr><th scope="row">Director</th><td>Reports only. Can switch between shops.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section section-paper">
+    <div class="wrap price-band">
+        <div>
+            <h2>Try it free for {{ TRIAL_DAYS }} days. Then from KES {{ '{:,}'.format(PLANS[0].price) }} a month.</h2>
+            <p class="section-lead">Every plan includes every feature. Pay for longer and the monthly cost drops, down to KES {{ '{:,}'.format(PLANS[-1].per_month) }} a month on the 3-year plan.</p>
+        </div>
+        <div class="actions">
+            <a class="btn btn-teal" href="{{ url_for('pricing') }}">See all plans</a>
+            <a class="btn btn-gold" href="{{ APP_URL }}" rel="noopener">Start free trial</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap narrow">
+        <h2>Questions shop owners ask</h2>
+        <div class="faq">
+            <details>
+                <summary>Do I need internet?</summary>
+                <p>Yes. EasyStock runs online, so the phone needs mobile data or Wi-Fi while you use it.</p>
+            </details>
+            <details>
+                <summary>Does it print receipts or scan barcodes?</summary>
+                <p>No. EasyStock is not a till. It works from your daily stock counts and does not print receipts. That is why a cashier needs no printer and very little training.</p>
+            </details>
+            <details>
+                <summary>Does it take M-Pesa payments?</summary>
+                <p>It records them. You enter the M-Pesa and cash your cashier received, and EasyStock checks it against what the till should hold. It does not process payments.</p>
+            </details>
+            <details>
+                <summary>Can I run more than one shop?</summary>
+                <p>Yes. Admin, Supervisor and Director roles can switch between shops. A Sales user stays in one shop.</p>
+            </details>
+            <details>
+                <summary>How do I install it on Android?</summary>
+                <p>Open <a href="{{ APP_URL }}/download/android" rel="noopener">the Android download page</a> on your phone and follow the steps. You can also just log in from any browser at {{ APP_URL.replace('https://', '') }}.</p>
+            </details>
+            <details>
+                <summary>What happens after the free trial?</summary>
+                <p>Pick a plan to keep using EasyStock. Choose it in the app, or message us on WhatsApp and we will help you.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="wrap cta-inner">
+        <h2>Know your stock and your till by tonight</h2>
+        <div class="actions">
+            <a class="btn btn-gold" href="{{ APP_URL }}" rel="noopener">Start {{ TRIAL_DAYS }}-day free trial</a>
+            <a class="btn btn-ghost" href="{{ whatsapp_link('Hi, I would like to try EasyStock for my shop.') }}" rel="noopener">Chat on WhatsApp</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

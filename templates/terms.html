@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Terms of use | EasyStock{% endblock %}
+{% block description %}The terms for using EasyStock.{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div class="wrap narrow">
+        <h1>Terms of use</h1>
+        <p class="lead-dark">Last updated {{ LAST_UPDATED }}</p>
+    </div>
+</section>
+<section class="section-tight">
+    <div class="wrap narrow prose">
+        <h2>The service</h2>
+        <p>EasyStock is a web and Android app that helps shops track stock, expenses, customer debts and cashbox figures. It is provided by {{ COMPANY }}. By creating an account or using EasyStock you agree to these terms.</p>
+
+        <h2>Your account</h2>
+        <p>You are responsible for the people you add to your account, for keeping passwords private, and for the accuracy of the information you enter. Tell us at once if you think someone else has accessed your account.</p>
+
+        <h2>Free trial and plans</h2>
+        <p>New accounts get a {{ TRIAL_DAYS }}-day free trial. After that you need an active plan to keep using EasyStock. Plan prices are shown on the <a href="{{ url_for('pricing') }}">pricing page</a> and may change for future purchases. A plan runs for the period you paid for.</p>
+
+        <h2>Your data</h2>
+        <p>The records you enter belong to you. You give us permission to store and process them only to provide EasyStock to you. See the <a href="{{ url_for('privacy') }}">privacy policy</a> for details.</p>
+
+        <h2>Acceptable use</h2>
+        <p>Do not use EasyStock to break the law, to attack or overload the service, or to access another customer's data.</p>
+
+        <h2>Availability</h2>
+        <p>We work to keep EasyStock available, but we cannot promise it will always run without interruption. It needs an internet connection to work.</p>
+
+        <h2>Limits on our responsibility</h2>
+        <p>EasyStock is a record-keeping tool. Business decisions you make using its figures are yours. To the extent the law allows, we are not liable for indirect losses, and our total liability is limited to the amount you paid for your current plan.</p>
+
+        <h2>Changes and ending</h2>
+        <p>We may update these terms and will change the date above when we do. You can stop using EasyStock at any time. We may suspend accounts that break these terms.</p>
+
+        <h2>Governing law</h2>
+        <p>These terms are governed by the laws of Kenya.</p>
+
+        <h2>Contact us</h2>
+        <p>WhatsApp or call <a href="{{ whatsapp_link() }}" rel="noopener">{{ PHONE_DISPLAY }}</a>.</p>
+    </div>
+</section>
+{% endblock %}
