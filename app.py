@@ -12,6 +12,7 @@ app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 31536000  # safe: asset() adds a conte
 # ---- Edit these in one place ------------------------------------------------
 SITE_URL = os.environ.get("SITE_URL", "https://easystock.co.ke").rstrip("/")
 APP_URL = os.environ.get("APP_URL", "https://app.easystock.co.ke").rstrip("/")
+APP_DOWNLOAD_LINK = os.environ.get("APP_DOWNLOAD_LINK", "https://median.co/share/zejpmj#apk").rstrip("/")
 WHATSAPP_NUMBER = "254105565532"          # international format, no + or spaces
 PHONE_DISPLAY = "0105 56 55 32"
 COMPANY = "Mobiclick Systems"                 # shown in the footer, same as inside the app
@@ -63,6 +64,7 @@ def inject_globals():
         "whatsapp_link": whatsapp_link,
         "SITE_URL": SITE_URL,
         "APP_URL": APP_URL,
+        "APP_DOWNLOAD_LINK": APP_DOWNLOAD_LINK,
         "PHONE_DISPLAY": PHONE_DISPLAY,
         "WHATSAPP_NUMBER": WHATSAPP_NUMBER,
         "COMPANY": COMPANY,
