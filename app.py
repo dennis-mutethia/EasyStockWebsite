@@ -11,7 +11,7 @@ app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 31536000  # safe: asset() adds a conte
 
 # ---- Edit these in one place ------------------------------------------------
 SITE_URL = os.environ.get("SITE_URL", "https://easystock.co.ke").rstrip("/")
-APP_URL = os.environ.get("APP_URL", "https://app.easystock.co.ke").rstrip("/")
+APP_URL = os.environ.get("APP_URL", "https://app.easystock.co.ke/register").rstrip("/")
 APP_DOWNLOAD_LINK = os.environ.get("APP_DOWNLOAD_LINK", "https://play.google.com/store/apps/details?id=co.median.android.zejpmj").rstrip("/")
 PLAY_STORE_URL = os.environ.get("PLAY_STORE_URL", "https://play.google.com/store/apps/details?id=co.median.android.zejpmj").rstrip("/")
 WHATSAPP_NUMBER = "254105565532"          # international format, no + or spaces
